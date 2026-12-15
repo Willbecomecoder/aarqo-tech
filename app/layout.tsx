@@ -14,6 +14,9 @@ export const metadata = {
     siteName: "AarqoTech",
     type: "website",
   },
+  other: {
+    "business-profile-verification": "xjc7KCeaF7o7FqhTupYwy0RHsIoNhNrwTuMthpyaic0",
+  },
 };
 
 const clashDisplay = localFont({
