@@ -1,4 +1,4 @@
-// Copy comes from ai-tools-copy.md in the repo root.
+// Copy comes from docs/ai-tools-copy.md.
 //
 // To add a tool: add an entry to `tools` below and save its logo as
 // public/tool-logos/<name in lower case with dashes>.webp (96x96). It then shows up on /ai-tools, in the
