@@ -21,7 +21,7 @@ export default function ProjectCard({
     <div className="bg-surface border border-border hover:border-accent/50 rounded-3xl p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all duration-500 group shadow-2xl">
       {/* Left Column: Number & Title */}
       <div className="lg:col-span-7 space-y-4">
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="font-mono text-sm font-black text-accent tracking-widest">
             PROJECT {project.number}
           </span>
@@ -29,6 +29,11 @@ export default function ProjectCard({
           <span className="text-xs font-mono text-primary uppercase tracking-wider">
             {project.categoryLabel}
           </span>
+          {project.featured && (
+            <span className="px-2.5 py-0.5 rounded-full border border-border text-xs font-mono text-muted">
+              Demo build
+            </span>
+          )}
         </div>
 
         <Heading className="text-fluid-md sm:text-5xl font-black text-text uppercase tracking-normal sm:tracking-wide group-hover:text-accent transition-colors">
