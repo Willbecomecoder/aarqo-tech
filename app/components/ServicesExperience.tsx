@@ -57,10 +57,10 @@ export default function ServicesExperience() {
   }, []);
 
   return (
-    <section id="services" ref={containerRef} className="max-sm:scroll-mt-12 relative w-full z-10 py-12 sm:py-32 px-6 sm:px-12 lg:px-20 bg-transparent border-t border-border">
+    <section id="services" ref={containerRef} className="scroll-mt-12 relative w-full z-10 py-12 sm:pt-16 sm:pb-32 px-6 sm:px-12 lg:px-20 bg-transparent border-t border-border">
       {/* Section Header */}
       <div className="max-w-4xl mx-auto text-center space-y-4 pb-8 sm:pb-16">
-        <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 border border-primary/30 text-primary font-extrabold text-xs tracking-widest uppercase">
+        <span className="inline-block px-5 py-2 sm:px-8 sm:py-3 rounded-full bg-primary/10 border border-primary/30 text-primary font-extrabold text-lg sm:text-3xl tracking-widest uppercase">
           OUR SERVICES
         </span>
         <h2 className="text-fluid-lg sm:text-6xl font-black text-text tracking-tight uppercase">
