@@ -13,5 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...categorySlugs.map((slug) => ({ url: `${SITE_URL}/ai-tools/${slug}`, lastModified })),
     { url: `${SITE_URL}/tools`, lastModified },
     ...freeTools.map(({ slug }) => ({ url: `${SITE_URL}/tools/${slug}`, lastModified })),
+    { url: `${SITE_URL}/privacy-policy`, lastModified },
+    { url: `${SITE_URL}/terms`, lastModified },
   ]
 }

@@ -1,3 +1,17 @@
+import type { Metadata } from "next";
+
+export function generateMetadata(): Metadata {
+  const title = "Terms & Conditions | AarqoTech";
+  const description =
+    "The terms for working with AarqoTech: project requirements, payments, revisions, delivery timelines, ownership, refunds and liability.";
+  return {
+    title,
+    description,
+    alternates: { canonical: "/terms" },
+    openGraph: { title, description, url: "/terms", siteName: "AarqoTech", type: "website" },
+  };
+}
+
 export default function TermsPage() {
 return ( <main className="container"> <h1>Terms & Conditions</h1>
 
