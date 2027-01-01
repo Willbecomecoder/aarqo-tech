@@ -9,9 +9,9 @@ import { AiToolDirectory } from "@/app/components/ToolSearch";
 import { SITE_URL, categories, categorySlugs, toolLogo, tools } from "@/lib/ai-tools";
 import { categoryNames } from "@/lib/projects";
 
-const title = "AI Tools Directory: Compare by Price & Use | Aarqotech";
+const title = "AI Tools Directory: Compare Free & Paid AI Tools";
 const description =
-  "Search AI website builders, voice agents, chatbots, automation and marketing tools. Filter by price and category, or have Aarqotech build it for you.";
+  "Compare AI tools by price and use: AI website builders, voice agents, chatbots, automation and marketing. Or have Aarqotech set them up for you.";
 
 export const metadata: Metadata = {
   title,

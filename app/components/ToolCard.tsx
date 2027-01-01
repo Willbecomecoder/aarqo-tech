@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  WHATSAPP_NUMBER,
   affiliateDisclosure,
   categories,
   categoryLabel,
@@ -31,15 +30,14 @@ const pricingStyles: Record<Pricing, string> = {
 export function ToolLogo({ tool }: { tool: AiTool }) {
   return (
     <span className="shrink-0 w-12 h-12 p-1.5 rounded-xl bg-text flex items-center justify-center">
-      <Image src={toolLogo(tool)} alt="" width={36} height={36} unoptimized className="rounded-md" />
+      <Image src={toolLogo(tool)} alt={`${tool.name} logo`} width={36} height={36} unoptimized className="rounded-md" />
     </span>
   );
 }
 
 /** The short card used in the /ai-tools directory. Category pages use the full ToolCard below. */
 export function DirectoryCard({ tool }: { tool: AiTool }) {
-  const message = encodeURIComponent(`Hi Aarqotech, I'd like you to build this for me: ${tool.name}`);
-  const button = "flex-auto inline-flex items-center justify-center min-h-11 px-4 rounded-full text-sm font-bold whitespace-nowrap transition-colors";
+  const button = "inline-flex items-center justify-center min-h-10 px-5 rounded-full text-sm font-bold whitespace-nowrap transition-colors";
 
   return (
     <article className="h-full flex flex-col gap-4 bg-surface border border-border hover:border-primary/50 rounded-2xl p-5 transition-colors">
@@ -51,6 +49,13 @@ export function DirectoryCard({ tool }: { tool: AiTool }) {
         </span>
       </div>
       <p className="text-muted text-[15px] sm:text-base leading-snug">{tool.headline}</p>
+      {tool.features && (
+        <ul className="space-y-1 text-sm text-text/80">
+          {tool.features.map((f) => (
+            <li key={f} className="flex gap-2"><span aria-hidden className="text-primary">✓</span>{f}</li>
+          ))}
+        </ul>
+      )}
       <span className="self-start px-2.5 py-1 rounded-md bg-text/5 text-xs font-medium text-muted">
         {categoryLabel(tool.category)}
       </span>
@@ -62,14 +67,6 @@ export function DirectoryCard({ tool }: { tool: AiTool }) {
           className={`${button} bg-gradient-to-r from-primary to-accent text-bg hover:from-accent`}
         >
           Try tool<span className="sr-only">: {tool.name}</span>
-        </a>
-        <a
-          href={`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`}
-          target="_blank"
-          rel="noopener"
-          className={`${button} border border-whatsapp/50 text-whatsapp hover:bg-whatsapp hover:text-bg`}
-        >
-          Build this for me<span className="sr-only">: {tool.name}</span>
         </a>
       </div>
     </article>

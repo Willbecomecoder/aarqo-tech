@@ -45,7 +45,7 @@ export const freeTools: Tool[] = [
     h1: "Compress Image Online",
     title: "Image Compressor – Reduce JPG, PNG & WebP Size Free",
     description:
-      "Shrink photos to 20KB, 50KB, 100KB or 200KB for forms and websites. Batch compress directly in your browser with no sign-up or upload.",
+      "Free image compressor for forms and websites: shrink photos to 20KB, 50KB, 100KB or 200KB in your browser, in batches. No signup, no upload.",
     trustBadge: "100% Private · No Upload",
     action: "compress an image online",
     intro: [
@@ -90,7 +90,7 @@ export const freeTools: Tool[] = [
     h1: "Image Converter Online",
     title: "Image Converter – JPG, PNG & WebP Free",
     description:
-      "Convert JPG, PNG and WebP images in seconds. Fast batch conversion in your browser with no watermarks and no server uploads.",
+      "Free browser-based converter for JPG, PNG and WebP images. Convert in batches with no watermark, no signup and no upload.",
     trustBadge: "Batch Convert · Local",
     action: "use the image converter online",
     intro: [
@@ -140,7 +140,7 @@ export const freeTools: Tool[] = [
     h1: "Resize Image Online",
     title: "Image Resizer – Resize by Pixels, % or KB Free",
     description:
-      "Resize photos to exact pixels, a percentage, or a KB limit for web, print, and online forms. Instant resizing with no account required.",
+      "Resize photos free to exact pixels, a percentage or a KB limit for web, print and online forms. Browser-based, with no signup and no upload.",
     trustBadge: "Exact Size · No Sign-Up",
     action: "resize an image online",
     intro: [
@@ -184,7 +184,7 @@ export const freeTools: Tool[] = [
     h1: "Photo Enhancer Online",
     title: "Photo Enhancer – Sharpen, Brighten & Improve Quality Free",
     description:
-      "Make photos clearer in one click. Adjust brightness, contrast and colour, sharpen details and enlarge images in your browser. No upload, no sign-up.",
+      "Free photo enhancer: adjust brightness, contrast and colour, sharpen details and enlarge images in your browser. No upload, no signup.",
     trustBadge: "Runs in Browser · No Upload",
     action: "use the photo enhancer online",
     intro: [
@@ -238,7 +238,7 @@ export const freeTools: Tool[] = [
     h1: "Merge PDF Files Online",
     title: "Merge PDF – Combine Files Free, No Upload & No Watermark",
     description:
-      "Join and reorder multiple PDFs into one clean file directly in your browser. Works on mobile with zero file uploads, no sign-up, and no daily limits.",
+      "Join and reorder multiple PDFs into one clean file, free and in your browser. Works on mobile with no upload, no signup and no watermark.",
     trustBadge: "Files Never Leave Device",
     action: "merge PDF files",
     intro: [
@@ -270,6 +270,11 @@ export const freeTools: Tool[] = [
         answer:
           "No. Pages are copied as they are, without recompressing text or images. Bookmarks and fillable form fields may stop working in the merged file.",
       },
+      {
+        question: "Is this a free alternative to iLovePDF or Smallpdf?",
+        answer:
+          "Yes, for joining PDFs. You can merge and reorder files for free, with no signup and no upload, because the work happens in your browser. iLovePDF and Smallpdf offer a wider range of PDF tools, so they may suit you better when you need more than that.",
+      },
     ],
     related: ["pdf-to-jpg", "split-pdf", "rotate-pdf", "jpg-to-pdf"],
   },
@@ -282,7 +287,7 @@ export const freeTools: Tool[] = [
     h1: "Split PDF Online",
     title: "Split PDF – Extract Pages Free & Privately",
     description:
-      "Separate PDF pages or extract custom ranges in seconds. 100% browser-based with no watermark, no daily limits, and no account needed.",
+      "Separate PDF pages or extract custom ranges for free. Browser-based, with no upload, no signup and no watermark.",
     trustBadge: "No Watermark · Instant",
     action: "split a PDF",
     intro: [
@@ -314,6 +319,11 @@ export const freeTools: Tool[] = [
         question: "Can I use it to change the page order?",
         answer: "Yes. List pages in the order you want, such as 3,1,2, and tick the box to put them in one PDF.",
       },
+      {
+        question: "Is this a free alternative to iLovePDF or Smallpdf for splitting PDFs?",
+        answer:
+          "Yes. Extracting pages and ranges is free here, needs no signup and runs in your browser, so the PDF is not uploaded. iLovePDF and Smallpdf are fuller PDF suites, which helps if you also want to edit or sign documents.",
+      },
     ],
     related: ["pdf-to-jpg", "merge-pdf", "rotate-pdf", "jpg-to-pdf"],
   },
@@ -326,7 +336,7 @@ export const freeTools: Tool[] = [
     h1: "JPG to PDF Converter",
     title: "JPG to PDF – Turn Photos into One PDF Free",
     description:
-      "Combine multiple JPG, PNG, or phone photos into a single PDF instantly. Choose page size and margins with no sign-up or server uploads.",
+      "Combine JPG, PNG or WebP photos into a single PDF for free. Choose page size and margins in your browser, with no signup and no upload.",
     trustBadge: "Mobile Friendly · Free",
     action: "convert JPG to PDF",
     intro: [
@@ -361,6 +371,11 @@ export const freeTools: Tool[] = [
         question: "How do I make the PDF smaller?",
         answer: "Run the photos through our image compressor first, then add the smaller versions here.",
       },
+      {
+        question: "Is this a free alternative to iLovePDF or Smallpdf for JPG to PDF?",
+        answer:
+          "Yes, if you want to turn JPG, PNG or WebP photos into a PDF. It is free, browser-based and needs no signup or upload. iLovePDF and Smallpdf also convert other file types, such as Word and Excel, which this tool does not.",
+      },
     ],
     related: ["pdf-to-jpg", "merge-pdf", "image-compressor", "image-converter"],
   },
@@ -373,7 +388,7 @@ export const freeTools: Tool[] = [
     h1: "PDF to JPG Converter",
     title: "PDF to JPG – Convert PDF Pages to Images Free",
     description:
-      "Convert every PDF page to a high-quality JPG image in seconds. Runs in your browser with no upload, no sign-up and no watermark.",
+      "Convert PDF pages to high-quality JPG images for free. Browser-based, with no upload, no signup and no watermark.",
     trustBadge: "Private · No Upload",
     action: "convert PDF to JPG",
     intro: [
@@ -423,7 +438,7 @@ export const freeTools: Tool[] = [
     h1: "Rotate PDF Online",
     title: "Rotate PDF – Permanently Turn & Save Pages Free",
     description:
-      "Rotate single or all PDF pages 90° or 180° and save them permanently. Runs locally in your browser so sensitive documents stay private.",
+      "Rotate one or all PDF pages by 90°, 180° or 270° and save them permanently. Free and browser-based, with no upload and no signup.",
     trustBadge: "Permanent Save · Private",
     action: "rotate a PDF and save it",
     intro: [
@@ -468,7 +483,7 @@ export const freeTools: Tool[] = [
     h1: "Free QR Code Generator",
     title: "QR Code Generator – Static QR That Never Expires",
     description:
-      "Create permanent static QR codes for URLs, Wi-Fi, and WhatsApp. Download clean PNGs with no trial traps, no scan limits, and no sign-up.",
+      "Create permanent static QR codes for URLs, Wi-Fi and WhatsApp in your browser. Free PNG and SVG downloads, no scan limits and no signup.",
     trustBadge: "Static QR · Never Expires",
     action: "use the QR code generator",
     intro: [
@@ -518,7 +533,7 @@ export const freeTools: Tool[] = [
     h1: "Strong Password Generator",
     title: "Strong Password Generator – Secure & Random (8–64 Chars)",
     description:
-      "Generate strong random passwords with custom length and symbols. Created locally in your browser—never stored or sent.",
+      "Generate strong random passwords with custom length and symbols. Free, no signup, and created in your browser, so they are never stored or sent.",
     trustBadge: "Generated Locally · Safe",
     action: "use the strong password generator",
     intro: [
@@ -563,7 +578,7 @@ export const freeTools: Tool[] = [
     h1: "Loan & EMI Calculator",
     title: "EMI & Loan Calculator – Home, Car & Personal Loans",
     description:
-      "Calculate monthly EMI, total interest, and repayment breakdown instantly. Compare rates and tenures for home, car and personal loans.",
+      "Free EMI calculator for home, car and personal loans. See monthly EMI, total interest and a yearly breakdown in your browser, with no signup.",
     trustBadge: "Instant Breakdown · Free",
     action: "use the loan EMI calculator",
     intro: [
@@ -606,7 +621,7 @@ export const freeTools: Tool[] = [
     h1: "GST Calculator",
     title: "GST Calculator – Add or Remove GST (India) Instantly",
     description:
-      "Quickly calculate inclusive or exclusive GST for 5%, 12%, 18%, and 28% slabs. Get accurate base price, tax split, and final total in one click.",
+      "Free GST calculator: add or remove GST at 5%, 12%, 18% and 28%. See the base price, tax split and total at once, with no signup.",
     trustBadge: "Inclusive & Exclusive",
     action: "use the GST calculator",
     intro: [
@@ -649,7 +664,7 @@ export const freeTools: Tool[] = [
     h1: "SIP Calculator",
     title: "SIP Calculator – Mutual Fund Return Estimator",
     description:
-      "Estimate your mutual fund SIP wealth, invested amount, and expected returns over time. Test monthly contributions and return rates easily.",
+      "Estimate mutual fund SIP returns, invested amount and final value for any monthly contribution. Free and browser-based, with no signup.",
     trustBadge: "Free · No Login Needed",
     action: "use the SIP calculator",
     intro: [
@@ -691,7 +706,7 @@ export const freeTools: Tool[] = [
     h1: "Age Calculator",
     title: "Age Calculator – Exact Age in Years, Months & Days",
     description:
-      "Find your exact age from your date of birth, including total months, weeks, days, and countdown to your next birthday.",
+      "Find your exact age from your date of birth, with total months, weeks and days and a next-birthday countdown. Free, with no signup.",
     trustBadge: "Exact DOB Breakdown",
     action: "use the age calculator",
     intro: [
@@ -733,7 +748,7 @@ export const freeTools: Tool[] = [
     h1: "Percentage Calculator",
     title: "Percentage Calculator – % Of, Increase & Difference",
     description:
-      "Solve \"what is X% of Y,\" percentage increase, decrease, and difference instantly. Results update as you type, with the formulas explained.",
+      "Solve \"what is X% of Y\", percentage increase, decrease and difference as you type, with the formulas explained. Free, with no signup.",
     trustBadge: "Instant · Formulas Explained",
     action: "use the percentage calculator",
     intro: [
@@ -774,7 +789,7 @@ export const freeTools: Tool[] = [
     h1: "BMI Calculator",
     title: "BMI Calculator – Free Check (lbs/ft & kg/cm)",
     description:
-      "Calculate your Body Mass Index in both metric (kg/cm) and imperial (lbs/ft) units. Instant results with healthy weight range guidance.",
+      "Free BMI calculator in metric (kg/cm) and imperial (lbs/ft) units. Get your result and healthy weight range in your browser, with no signup.",
     trustBadge: "Metric & Imperial Units",
     action: "use the BMI calculator",
     intro: [
@@ -816,7 +831,7 @@ export const freeTools: Tool[] = [
     h1: "Days Between Two Dates",
     title: "Days Between Two Dates – Date Duration Calculator",
     description:
-      "Count exact days, weeks, months, and business days between any two dates. Choose whether to include the last day and get the answer instantly.",
+      "Count days, weeks, months and business days between any two dates, with or without the last day. Free, with no signup.",
     trustBadge: "Includes Weekdays",
     action: "count the days between two dates",
     intro: [
@@ -860,7 +875,7 @@ export const freeTools: Tool[] = [
     h1: "Word Counter Online",
     title: "Word & Character Counter – Reading Time Included",
     description:
-      "Count words, characters, sentences, and paragraphs in real time with estimated reading and speaking time. Private text—stays in your browser.",
+      "Count words, characters, sentences and paragraphs, with reading and speaking time. Free, no signup, and your text stays in your browser.",
     trustBadge: "Live Count · Private",
     action: "use the word counter online",
     intro: [
@@ -902,7 +917,7 @@ export const freeTools: Tool[] = [
     h1: "Case Converter Online",
     title: "Case Converter – UPPERCASE, lowercase & Title Case",
     description:
-      "Fix accidental Caps Lock or format headlines in one click. Switch between Title Case, Sentence case, camelCase, and lowercase instantly.",
+      "Fix accidental Caps Lock or format headlines in one click. Title Case, Sentence case, camelCase and lowercase, free in your browser, no signup.",
     trustBadge: "1-Click Copy · Free",
     action: "use the case converter online",
     intro: [
@@ -943,7 +958,7 @@ export const freeTools: Tool[] = [
     h1: "JSON Formatter & Validator",
     title: "JSON Formatter & Validator – Private, 100% Client-Side",
     description:
-      "Beautify, validate, minify and remove trailing commas in JSON instantly. Runs in your browser, so your data never leaves your device.",
+      "Free JSON formatter to beautify, validate, minify and remove trailing commas. Browser-based, with no upload and no signup.",
     trustBadge: "Runs in Your Browser",
     action: "use the JSON formatter and validator",
     intro: [
@@ -977,6 +992,11 @@ export const freeTools: Tool[] = [
         question: "Why do other formatters change my long ID numbers?",
         answer: "JavaScript cannot hold whole numbers above about 9 quadrillion exactly, so many tools round them. This one rearranges your original text and leaves the digits as they are.",
       },
+      {
+        question: "Is this a free JSON formatter alternative?",
+        answer:
+          "Yes. It formats, validates and minifies JSON in your browser, with no signup and no upload. It works with pasted text and does not check JSON Schema, so use a code editor or a dedicated validator for that.",
+      },
     ],
     related: ["base64-encoder-decoder", "case-converter", "word-counter"],
   },
@@ -990,7 +1010,7 @@ export const freeTools: Tool[] = [
     h1: "Base64 Encode & Decode",
     title: "Base64 Encoder & Decoder – Fast & Private",
     description:
-      "Encode or decode Base64 text locally in your browser with one-click copy. Handles Unicode and URL-safe Base64. Nothing is uploaded.",
+      "Encode or decode Base64 text free in your browser, including Unicode and URL-safe Base64. One-click copy, no upload and no signup.",
     trustBadge: "Client-Side · No Upload",
     action: "encode and decode Base64",
     intro: [

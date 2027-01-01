@@ -94,12 +94,6 @@ export default function PrivacyPolicy() {
       </p>
       <p>Resend delivers contact form and signup messages to our inbox.</p>
       <p>
-        Supabase stores client reviews and handles sign-in for them. If you
-        submit a review, this includes your name, email address, profile
-        picture, rating and review text. Your email address is not shown
-        publicly.
-      </p>
-      <p>
         These companies, and the provider that hosts this website, may
         process information in countries other than yours. Websites we link
         to have their own privacy policies.
@@ -109,9 +103,8 @@ export default function PrivacyPolicy() {
       <p>
         We keep enquiries and project messages for as long as we need them
         to reply, deliver the work and meet legal or accounting duties. We
-        keep signup emails until you ask us to stop, and reviews until they
-        are deleted. Google Analytics data is kept for the retention period
-        set in our Analytics account.
+        keep signup emails until you ask us to stop. Google Analytics data is
+        kept for the retention period set in our Analytics account.
       </p>
 
       <h2>Your Rights</h2>

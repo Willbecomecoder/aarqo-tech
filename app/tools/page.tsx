@@ -7,7 +7,7 @@ import { freeTools, toolCategories, toolCategoryIds } from "@/lib/tools";
 
 const title = "Free Online Tools – Image, PDF, QR & Calculators";
 const description =
-  "Compress images, merge PDFs, make QR codes, and work out EMI, GST and more. 20 free tools that run in your browser with no sign-up.";
+  "Compress images, merge PDFs, make QR codes, format JSON and work out EMI, GST and more. Free, browser-based tools with no signup.";
 
 export const metadata: Metadata = {
   title,
@@ -50,7 +50,7 @@ export default function ToolsPage() {
             </span>
           </h1>
           <p className="text-[15px] sm:text-lg text-muted font-medium max-w-2xl mx-auto">
-            Work on images and PDFs, create QR codes and passwords, and get quick answers. Free, with no sign-up.
+            Free online tools: PDF merger, image compressor, QR code generator, JSON formatter and calculators. No signup, no login, runs in your browser.
           </p>
         </header>
         <div className="max-w-7xl mx-auto">
