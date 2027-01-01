@@ -1,15 +1,20 @@
 import localFont from "next/font/local";
 import "./globals.css";
-import{ GoogleAnalytics } from '@next/third-parties/google'
+import Script from "next/script";
+import Footer from "./components/Footer";
+
+const GA_ID = "G-3RQRYW2BT0";
+
 export const metadata = {
-  title: "AarqoTech | AI Automation for Hospitality and Beauty Business",
+  metadataBase: new URL("https://www.aarqotech.com"),
+  title: "AarqoTech | Websites, AI Automation & Marketing Agency",
   description:
-    "AarqoTech builds AI automation for hospitality and beauty businesses — chatbots, AI calling agents, WhatsApp automation and websites for restaurants, salons and nightclubs.",
+    "One-stop agency for websites, AI automation, AI voice agents, AI bots, marketing and AI UGC video ads, for businesses of every kind.",
 
   openGraph: {
     title: "AarqoTech",
     description:
-      "AI automation for hospitality and beauty business — chatbots, AI calling agents, WhatsApp automation and websites.",
+      "One-stop agency for websites, AI automation, AI voice agents, AI bots, marketing and AI UGC video ads.",
     url: "https://www.aarqotech.com",
     siteName: "AarqoTech",
     type: "website",
@@ -50,10 +55,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${clashDisplay.variable} ${generalSans.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
-      <GoogleAnalytics gaId="G-3RQRYW2BT0" />
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Footer />
+        <Script id="ga-init" strategy="lazyOnload">
+          {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+        </Script>
+        <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="lazyOnload" />
+      </body>
     </html>
   );
 }

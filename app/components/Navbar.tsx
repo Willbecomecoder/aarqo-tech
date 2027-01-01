@@ -2,16 +2,17 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 px-6 sm:px-12 py-4 backdrop-blur-xl bg-[#030712]/40 border-b border-white/5 transition-all duration-300">
+    <nav className="fixed top-0 left-0 w-full z-50 px-6 sm:px-12 py-4 backdrop-blur-xl bg-bg/80 border-b border-border transition-all duration-300">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         
         {/* LEFT: Corner Logo Image from public/logo.png (replaces text logo) */}
-        <a href="#" className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 min-h-11 group">
           <Image
             src="/logo.png"
             alt="Logo"
@@ -19,37 +20,43 @@ export default function Navbar() {
             height={40}
             priority
             unoptimized
-            className="h-9 sm:h-10 w-auto object-contain drop-shadow-[0_0_12px_rgba(0,240,255,0.4)] group-hover:scale-105 transition-transform"
+            className="h-9 sm:h-10 w-auto object-contain drop-shadow-glow group-hover:scale-105 transition-transform"
           />
-        </a>
+        </Link>
 
         {/* CENTER: Navigation Links */}
-        <div className="hidden md:flex items-center gap-10 text-xs font-extrabold tracking-widest text-gray-300 uppercase">
-          <a href="#services" className="hover:text-cyan-400 transition-colors">
+        <div className="hidden lg:flex items-center gap-10 text-xs font-extrabold tracking-widest text-muted uppercase">
+          <Link href="/#services" className="hover:text-primary transition-colors">
             SERVICES
-          </a>
-          <a href="#projects" className="hover:text-cyan-400 transition-colors">
+          </Link>
+          <Link href="/#projects" className="hover:text-primary transition-colors">
             PROJECTS
-          </a>
-          <a href="#contact" className="hover:text-cyan-400 transition-colors">
+          </Link>
+          <Link href="/ai-tools" className="hover:text-primary transition-colors">
+            AI TOOLS
+          </Link>
+          <Link href="/tools" className="hover:text-primary transition-colors">
+            FREE TOOLS
+          </Link>
+          <Link href="/#contact" className="hover:text-primary transition-colors">
             CONTACT
-          </a>
+          </Link>
         </div>
 
-        {/* RIGHT: LET'S TALK Button & Hamburger Icon */}
+        {/* RIGHT: LET&apos;S TALK Button & Hamburger Icon */}
         <div className="flex items-center gap-4">
-          <a
-            href="#contact"
-            className="px-6 py-2.5 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-extrabold text-xs tracking-wider uppercase shadow-[0_0_20px_rgba(236,72,153,0.5)] hover:shadow-[0_0_30px_rgba(236,72,153,0.8)] hover:scale-105 transition-all duration-300"
+          <Link
+            href="/#contact"
+            className="inline-flex items-center min-h-11 px-6 rounded-full bg-gradient-to-r from-primary to-accent text-bg font-extrabold text-xs tracking-wider uppercase shadow-glow hover:shadow-glow-lg hover:scale-105 transition-all duration-300"
           >
-            LET'S TALK
-          </a>
+            LET&apos;S TALK
+          </Link>
 
           {/* Hamburger Menu Toggle Button */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            className="text-white hover:text-cyan-400 p-2 transition-colors focus:outline-none"
+            className="text-text hover:text-primary p-2.5 transition-colors focus:outline-none"
           >
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               {mobileOpen ? (
@@ -65,28 +72,42 @@ export default function Navbar() {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="md:hidden pt-4 pb-6 px-6 space-y-4 bg-[#030712]/95 border-t border-white/10 mt-3 rounded-2xl backdrop-blur-2xl">
-          <a
-            href="#services"
+        <div className="lg:hidden pt-4 pb-6 px-6 space-y-2 bg-bg/95 border-t border-border mt-3 rounded-2xl backdrop-blur-2xl">
+          <Link
+            href="/#services"
             onClick={() => setMobileOpen(false)}
-            className="block text-sm font-bold text-gray-200 hover:text-cyan-400 py-2 tracking-wider"
+            className="block text-sm font-bold text-text hover:text-primary py-3 tracking-wider"
           >
             SERVICES
-          </a>
-          <a
-            href="#projects"
+          </Link>
+          <Link
+            href="/#projects"
             onClick={() => setMobileOpen(false)}
-            className="block text-sm font-bold text-gray-200 hover:text-cyan-400 py-2 tracking-wider"
+            className="block text-sm font-bold text-text hover:text-primary py-3 tracking-wider"
           >
             PROJECTS
-          </a>
-          <a
-            href="#contact"
+          </Link>
+          <Link
+            href="/ai-tools"
             onClick={() => setMobileOpen(false)}
-            className="block text-sm font-bold text-gray-200 hover:text-cyan-400 py-2 tracking-wider"
+            className="block text-sm font-bold text-text hover:text-primary py-3 tracking-wider"
+          >
+            AI TOOLS
+          </Link>
+          <Link
+            href="/tools"
+            onClick={() => setMobileOpen(false)}
+            className="block text-sm font-bold text-text hover:text-primary py-3 tracking-wider"
+          >
+            FREE TOOLS
+          </Link>
+          <Link
+            href="/#contact"
+            onClick={() => setMobileOpen(false)}
+            className="block text-sm font-bold text-text hover:text-primary py-3 tracking-wider"
           >
             CONTACT
-          </a>
+          </Link>
         </div>
       )}
     </nav>

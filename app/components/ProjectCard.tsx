@@ -7,33 +7,35 @@ export default function ProjectCard({
   ctaHref,
   ctaLabel,
   showWorkflow = false,
+  as: Heading = "h3",
 }: {
   project: Project;
   ctaHref: string;
   ctaLabel: string;
   showWorkflow?: boolean;
+  as?: "h2" | "h3";
 }) {
   const isExternal = ctaHref.startsWith("http");
 
   return (
-    <div className="bg-[#0B0F19]/70 backdrop-blur-2xl border border-white/10 hover:border-purple-500/50 rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all duration-500 group shadow-2xl">
+    <div className="bg-surface border border-border hover:border-accent/50 rounded-3xl p-6 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center transition-all duration-500 group shadow-2xl">
       {/* Left Column: Number & Title */}
       <div className="lg:col-span-7 space-y-4">
         <div className="flex items-center gap-4">
-          <span className="font-mono text-sm font-black text-purple-400 tracking-widest">
+          <span className="font-mono text-sm font-black text-accent tracking-widest">
             PROJECT {project.number}
           </span>
-          <span className="w-12 h-[1px] bg-purple-500/40" />
-          <span className="text-xs font-mono text-cyan-400 uppercase tracking-wider">
+          <span className="w-12 h-[1px] bg-accent/40" />
+          <span className="text-xs font-mono text-primary uppercase tracking-wider">
             {project.categoryLabel}
           </span>
         </div>
 
-        <h3 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-wide group-hover:text-purple-300 transition-colors">
+        <Heading className="text-fluid-md sm:text-5xl font-black text-text uppercase tracking-normal sm:tracking-wide group-hover:text-accent transition-colors">
           {project.title}
-        </h3>
+        </Heading>
 
-        <p className="text-gray-300 text-base leading-relaxed font-normal pt-2">
+        <p className="text-muted text-[15px] sm:text-base leading-relaxed font-normal pt-2">
           {project.description}
         </p>
 
@@ -42,7 +44,7 @@ export default function ProjectCard({
           {project.tags.map((tag, idx) => (
             <span
               key={idx}
-              className="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-gray-300"
+              className="px-3.5 py-1.5 rounded-full bg-text/5 border border-border text-xs font-mono text-muted"
             >
               {tag}
             </span>
@@ -56,7 +58,7 @@ export default function ProjectCard({
           href={ctaHref}
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
-          className="px-8 py-4 rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-orange-500 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-[0_0_20px_rgba(168,85,247,0.4)] hover:shadow-[0_0_30px_rgba(168,85,247,0.8)] hover:scale-105 transition-all duration-300 flex items-center gap-3"
+          className="px-8 py-4 rounded-full border border-muted/60 hover:border-primary text-text hover:text-primary font-extrabold text-xs sm:text-sm tracking-wider uppercase transition-all duration-300 flex items-center gap-3"
         >
           <span>{ctaLabel}</span>
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -66,7 +68,7 @@ export default function ProjectCard({
       </div>
 
       {showWorkflow && project.workflowImage && (
-        <div className="lg:col-span-12 rounded-2xl overflow-hidden border border-white/10 bg-[#030712]">
+        <div className="lg:col-span-12 rounded-2xl overflow-hidden border border-border bg-bg">
           <Image
             src={project.workflowImage}
             alt={`${project.title} automation workflow`}

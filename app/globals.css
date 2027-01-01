@@ -1,11 +1,37 @@
 @import "tailwindcss";
 
+/* The whole palette. Change a colour here and it changes everywhere. */
 :root {
+  --bg: #0B0D12;
+  --surface: #12151C;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #F5F5F4;
+  --muted: #A1A1AA;
+  --primary: #FF7A1A;
+  --accent: #FFB347;
+  --whatsapp: #25D366; /* WhatsApp buttons only */
+
   --font-body: var(--font-general-sans), ui-sans-serif, system-ui, -apple-system, Roboto, sans-serif;
   --font-display: var(--font-clash-display), var(--font-body);
 }
 
 @theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-whatsapp: var(--whatsapp);
+  /* Heading sizes below the sm breakpoint: they scale with the screen and never outgrow it */
+  --text-fluid-xl: clamp(1.625rem, 7.2vw, 2.25rem);
+  --text-fluid-lg: clamp(1.5rem, 6.7vw, 2.25rem);
+  --text-fluid-md: clamp(1.25rem, 5.8vw, 1.875rem);
+  --text-fluid-sm: clamp(1.125rem, 5.2vw, 1.5rem);
+  --shadow-glow: 0 0 20px color-mix(in srgb, var(--primary) 25%, transparent);
+  --shadow-glow-lg: 0 0 28px color-mix(in srgb, var(--primary) 45%, transparent);
+  --drop-shadow-glow: 0 0 12px color-mix(in srgb, var(--primary) 30%, transparent);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
 }
@@ -14,18 +40,46 @@ html, body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  background-color: #030712;
-  color: #ffffff;
+  background-color: var(--bg);
+  color: var(--text);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip; /* not "hidden", which breaks position: sticky */
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   width: 100%;
 }
 
+/* Shared heading style. It sits outside the Tailwind layers, so it wins over tracking-* and
+   leading-* classes on the heading itself. */
 h1, h2, h3 {
   font-family: var(--font-display);
+  letter-spacing: 0.005em;
+  word-spacing: 0.12em;
+  line-height: 1.18;
+}
+
+/* Wrapping and gaps on phones */
+@media (width < 40rem) {
+  h1, h2, h3 {
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  /* Badge, heading, subtitle */
+  span:has(+ :is(h1, h2)) {
+    display: inline-block;
+    margin-block-end: 0.75rem;
+  }
+
+  :is(h1, h2)[class]:has(+ p) {
+    margin-block-end: 0.75rem;
+  }
+
+  /* Card title, then a list */
+  h3:has(+ ul) {
+    margin-block-end: 1rem;
+  }
 }
 
 *, ::before, ::after {

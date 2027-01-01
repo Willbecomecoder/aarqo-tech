@@ -34,7 +34,8 @@ export async function POST(request: Request) {
     if (resendApiKey) {
       const resend = new Resend(resendApiKey);
 
-      await resend.emails.send({
+      // Resend reports failures in `error` instead of throwing
+      const { error } = await resend.emails.send({
         from: "AarqoTech Leads <leads@aarqotech.com>",
         to: [targetEmail],
         replyTo: email,
@@ -60,6 +61,9 @@ export async function POST(request: Request) {
           </div>
         `,
       });
+      if (error) throw new Error(`Resend: ${error.message}`);
+    } else if (process.env.NODE_ENV === "production") {
+      throw new Error("RESEND_API_KEY is not set");
     } else {
       console.log(`[RESEND EMAIL LEAD] Sent to ${targetEmail}`, {
         name,

@@ -1,88 +1,32 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import RobotVisual from "./RobotVisual";
-
 export default function HeroContent() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const robotWrapRef = useRef<HTMLDivElement>(null);
-  const subtitleRef = useRef<HTMLHeadingElement>(null);
-  const supportRef = useRef<HTMLParagraphElement>(null);
-  const buttonsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
-      tl.fromTo(
-        robotWrapRef.current,
-        { opacity: 0, scale: 0.9, y: 20 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.7, delay: 0.2 }
-      )
-        .fromTo(
-          subtitleRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.5 },
-          "-=0.4"
-        )
-        .fromTo(
-          supportRef.current,
-          { opacity: 0, y: 15 },
-          { opacity: 1, y: 0, duration: 0.4 },
-          "-=0.2"
-        )
-        .fromTo(
-          buttonsRef.current,
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.5 },
-          "-=0.2"
-        );
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
     <div
-      ref={containerRef}
-      className="flex flex-col items-center md:items-start text-center md:text-left space-y-4 sm:space-y-8 z-20 w-full"
+      className="flex flex-col items-center text-center space-y-4 sm:space-y-8 z-20 w-full"
     >
-      {/* ZONE 2 — ROBOT EXPERIENCE (Center: ~55-60% Viewport Width Centerpiece) */}
-      <div
-        ref={robotWrapRef}
-        className="md:hidden w-full max-w-[210px] sm:max-w-[260px] py-0 my-0 sm:py-4 sm:my-2 flex justify-center opacity-0"
-      >
-        <RobotVisual />
-      </div>
-
       {/* ZONE 3 — BUSINESS MESSAGE & CTA BUTTONS (Bottom) */}
-      <div className="space-y-4 max-w-2xl text-center md:text-left">
-        <h3
-          ref={subtitleRef}
-          className="text-[clamp(1.25rem,3.4vw,3rem)] md:text-[clamp(1.75rem,3.4vw,3rem)] font-extrabold text-gray-100 uppercase tracking-wide leading-[1.07] opacity-0"
+      <div className="space-y-4 max-w-4xl mx-auto text-center">
+        <h1
+          className="text-[clamp(1.625rem,7.2vw,1.75rem)] md:text-[clamp(1.75rem,3.4vw,3rem)] font-extrabold text-text uppercase tracking-normal sm:tracking-wide leading-[1.07]"
         >
-          I BUILD AI-POWERED WEBSITES, AUTOMATIONS & INTELLIGENT DIGITAL SOLUTIONS.
-        </h3>
+          WEBSITES, AI AUTOMATION & MARKETING FROM ONE AGENCY.
+        </h1>
 
         <p
-          ref={supportRef}
-          className="text-xs sm:text-base lg:text-lg text-gray-300 max-w-xl leading-relaxed font-medium opacity-0"
+          className="text-[15px] sm:text-base lg:text-lg text-muted max-w-xl mx-auto leading-relaxed font-medium"
         >
-          Helping businesses save time, automate work and grow with AI-powered systems.
+          We build websites, AI voice agents, AI bots, automations, marketing and AI UGC video ads for businesses of every kind.
         </p>
 
         {/* CTA Buttons (20-24px Horizontal Margin, Stacked on Mobile) */}
         <div
-          ref={buttonsRef}
-          className="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-3.5 sm:gap-4 pt-4 w-full max-w-xs sm:max-w-none mx-auto md:mx-0 opacity-0"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 pt-4 w-full max-w-xs sm:max-w-none mx-auto"
         >
           {/* Primary Button */}
           <a
             href="#contact"
-            className="w-full sm:w-auto text-center group relative inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-orange-500 text-white font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-[0_0_25px_rgba(236,72,153,0.5)] hover:shadow-[0_0_40px_rgba(236,72,153,0.85)] hover:-translate-y-0.5 transition-all duration-300"
+            className="w-full sm:w-auto text-center group relative inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-gradient-to-r from-primary to-accent text-bg font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow-glow hover:shadow-glow-lg hover:-translate-y-0.5 transition-all duration-300"
           >
-            <span>LET'S WORK TOGETHER</span>
+            <span>LET&apos;S WORK TOGETHER</span>
             <svg
               className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300"
               fill="none"
@@ -96,11 +40,11 @@ export default function HeroContent() {
           {/* Secondary Button */}
           <a
             href="#projects"
-            className="w-full sm:w-auto text-center group relative inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/5 backdrop-blur-md border border-white/20 hover:border-cyan-400/60 hover:bg-white/10 text-white font-bold text-xs sm:text-sm tracking-wider uppercase hover:-translate-y-0.5 transition-all duration-300"
+            className="w-full sm:w-auto text-center group relative inline-flex items-center justify-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full border border-muted/60 hover:border-primary text-text font-bold text-xs sm:text-sm tracking-wider uppercase hover:-translate-y-0.5 transition-all duration-300"
           >
-            <span>VIEW MY WORK</span>
+            <span>VIEW OUR WORK</span>
             <svg
-              className="w-4 h-4 text-cyan-400 group-hover:translate-x-1 transition-transform duration-300"
+              className="w-4 h-4 text-primary group-hover:translate-x-1 transition-transform duration-300"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"

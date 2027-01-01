@@ -1,50 +1,44 @@
-"use client";
+import HomePage from "./components/HomePage";
+import JsonLd from "./components/JsonLd";
+import ToolsSection from "./components/ToolsSection";
+import { SITE_URL, WHATSAPP_NUMBER } from "@/lib/ai-tools";
+import { services } from "@/lib/projects";
 
-import dynamic from "next/dynamic";
-import Hero from "./components/Hero";
-import FAQSection from "./components/FAQSection";
+export const metadata = { alternates: { canonical: "/" } };
 
-// Lazy load below-the-fold heavy components for instant initial page load!
-const MorphingParticleCanvas = dynamic(
-  () => import("./components/MorphingParticleCanvas"),
-  { ssr: false }
-);
+export const revalidate = 86400; // keeps the footer year current
 
-const ServicesExperience = dynamic(
-  () => import("./components/ServicesExperience"),
-  { ssr: false }
-);
+const organization = {
+  "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
+  name: "AarqoTech",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo.png`,
+  description:
+    "One-stop agency for websites, AI automation, AI voice agents, AI bots, marketing and AI UGC video ads.",
+  email: "aarqotech@gmail.com",
+  telephone: `+${WHATSAPP_NUMBER}`,
+  sameAs: ["https://www.instagram.com/aarqotech/"],
+};
 
-const ProjectsSection = dynamic(
-  () => import("./components/ProjectsSection"),
-  { ssr: false }
-);
-
-const ContactSection = dynamic(
-  () => import("./components/ContactSection"),
-  { ssr: false }
-);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organization,
+    ...services.map(({ name, description }) => ({
+      "@type": "Service",
+      name,
+      description,
+      provider: { "@id": organization["@id"] },
+    })),
+  ],
+};
 
 export default function Home() {
   return (
-    <main className="w-full bg-[#030712] text-white relative overflow-hidden select-none">
-      {/* 1. Instant Above-The-Fold Hero Render */}
-      <Hero />
-
-      {/* 2. Persistent WebGL Morphing Particle Canvas (Lazy Loaded) */}
-      <MorphingParticleCanvas />
-
-      {/* 3. Services Experience (Lazy Loaded 5-Service Storytelling) */}
-      <ServicesExperience />
-
-      {/* 4. Projects Section (Lazy Loaded Showcase) */}
-      <ProjectsSection />
-
-      {/* 4.5. FAQ Section (SEO FAQPage schema) */}
-      <FAQSection />
-
-      {/* 5. Contact Section (Lazy Loaded Form & Server Email API) */}
-      <ContactSection />
-    </main>
+    <>
+      <JsonLd data={jsonLd} />
+      <HomePage toolsSection={<ToolsSection />} />
+    </>
   );
 }
