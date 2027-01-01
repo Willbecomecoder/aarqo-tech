@@ -56,7 +56,7 @@ export default function Navbar() {
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle menu"
-            className="text-text hover:text-primary p-2.5 transition-colors focus:outline-none"
+            className="lg:hidden text-text hover:text-primary p-2.5 transition-colors focus:outline-none"
           >
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               {mobileOpen ? (

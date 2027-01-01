@@ -5,7 +5,7 @@ import HeroContent from "./HeroContent";
 
 export default function Hero() {
   return (
-    <section id="home" className="relative w-full min-h-screen min-h-[100svh] bg-transparent overflow-hidden flex flex-col justify-between select-none">
+    <section id="home" className="relative w-full min-h-screen min-h-[100svh] sm:min-h-[88svh] bg-transparent overflow-hidden flex flex-col justify-between select-none">
       {/* Fixed Transparent Top Navbar */}
       <Navbar />
 
